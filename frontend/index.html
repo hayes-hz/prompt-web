@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>提示词学习平台 · PromptLab</title>
+    <script>
+      // 首屏前恢复主题，避免闪烁（与 src/utils/theme.js 同一存储键）
+      (function () {
+        var t = localStorage.getItem('prompt:theme')
+        var el = document.documentElement
+        el.classList.toggle('light', t === 'light')
+        el.classList.toggle('dark', t !== 'light')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

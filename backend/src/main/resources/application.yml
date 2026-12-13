@@ -1,0 +1,23 @@
+server:
+  port: 9321
+
+spring:
+  application:
+    name: prompt-backend
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/prompt_learning?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    # 口令从环境变量读取，仓库不存明文；启动前设置 MYSQL_PASSWORD
+    password: ${MYSQL_PASSWORD:}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+logging:
+  level:
+    com.rabbiter.prompt: debug

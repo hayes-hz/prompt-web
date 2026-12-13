@@ -1,0 +1,494 @@
+/* ============================================================
+   提示词学习平台 · 深色科技感主题
+   统一变量 + Element Plus 深色覆盖 + 通用卡片/渐变类
+   ============================================================ */
+:root {
+  --bg: #070b18;
+  --bg-2: #0b1324;
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-2: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #e8eeff;
+  --text-2: #9fb0d0;
+  --text-3: #6b7a9b;
+  --primary: #6d7cff;
+  --cyan: #22d3ee;
+  --violet: #a78bfa;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --grad: linear-gradient(120deg, #6d7cff 0%, #22d3ee 100%);
+  --grad-violet: linear-gradient(120deg, #a78bfa 0%, #6d7cff 100%);
+  --radius: 16px;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  --glow: 0 0 0 1px rgba(109, 124, 255, 0.35), 0 10px 34px rgba(109, 124, 255, 0.26);
+}
+
+/* Element Plus 深色变量覆盖（保持组件与自定义区域同一套色） */
+html.dark {
+  --el-color-primary: #6d7cff;
+  --el-color-primary-light-3: #8b96ff;
+  --el-color-primary-light-5: #a5adff;
+  --el-color-primary-light-7: #c0c6ff;
+  --el-color-primary-light-8: #cdd2ff;
+  --el-color-primary-light-9: #1a2242;
+  --el-color-primary-dark-2: #5a68e6;
+  --el-color-success: #34d399;
+  --el-color-warning: #fbbf24;
+  --el-color-danger: #fb7185;
+  --el-bg-color: #0b1324;
+  --el-bg-color-page: #070b18;
+  --el-bg-color-overlay: #111a2e;
+  --el-text-color-primary: #e8eeff;
+  --el-text-color-regular: #9fb0d0;
+  --el-text-color-secondary: #6b7a9b;
+  --el-text-color-placeholder: #5b6884;
+  --el-border-color: rgba(255, 255, 255, 0.12);
+  --el-border-color-light: rgba(255, 255, 255, 0.09);
+  --el-border-color-lighter: rgba(255, 255, 255, 0.06);
+  --el-fill-color: rgba(255, 255, 255, 0.06);
+  --el-fill-color-light: rgba(255, 255, 255, 0.045);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.03);
+  --el-mask-color: rgba(7, 11, 24, 0.75);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+/* 始终预留滚动条位置，避免页面切换时因滚动条出现/消失产生水平晃动 */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 10% -10%, rgba(109, 124, 255, 0.22), transparent 60%),
+    radial-gradient(820px 440px at 100% 0%, rgba(34, 211, 238, 0.16), transparent 55%),
+    radial-gradient(760px 520px at 50% 120%, rgba(167, 139, 250, 0.14), transparent 62%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== 通用卡片（毛玻璃面板） ===== */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.panel-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.panel-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5);
+}
+
+/* 渐变文字与渐变按钮 */
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-grad {
+  border: none;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 10px 26px rgba(109, 124, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn-grad:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(109, 124, 255, 0.45);
+}
+.btn-grad.is-disabled,
+.btn-grad.is-disabled:hover {
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 页面小节标题 */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.section-title::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--grad);
+}
+.section-sub {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* 标签胶囊 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-2);
+}
+
+/* 代码 / 提示词展示块 */
+.code-block {
+  position: relative;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(6, 10, 22, 0.72);
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #cfe0ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 输入类组件在深色下的统一观感 */
+.el-textarea__inner,
+.el-input__wrapper {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+.el-textarea__inner {
+  color: var(--text);
+  font-size: 14px;
+}
+.el-card,
+.el-dialog,
+.el-drawer {
+  border-radius: var(--radius);
+}
+.el-dialog__body {
+  color: var(--text-2);
+}
+
+/* 空态 */
+.empty-tip {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* 页面淡入动画 */
+.fade-slide-enter-active {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 主题切换按钮（顶栏与登录页浮动共用；32px 与 el-button 默认高度一致） */
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.theme-float {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+/* ============================================================
+   浅色主题（模仿 lightyearimg：默认深色，html.light 覆盖）
+   ============================================================ */
+html.light {
+  color-scheme: light;
+  --bg: #edf0f9;
+  --bg-2: #ffffff;
+  --panel: rgba(255, 255, 255, 0.74);
+  --panel-2: rgba(255, 255, 255, 0.92);
+  --border: rgba(24, 34, 76, 0.1);
+  --border-strong: rgba(24, 34, 76, 0.22);
+  --text: #1d2540;
+  --text-2: #4c5675;
+  --text-3: #7d88a8;
+  --shadow: 0 14px 34px rgba(40, 55, 120, 0.12);
+  --glow: 0 0 0 1px rgba(90, 104, 230, 0.25), 0 10px 30px rgba(90, 104, 230, 0.18);
+
+  /* Element Plus 浅色变量：默认 light 基础上换品牌色与玻璃底 */
+  --el-color-primary: #5a68e6;
+  --el-color-primary-light-3: #8791f2;
+  --el-color-primary-light-5: #aab0f6;
+  --el-color-primary-light-7: #ccd0fa;
+  --el-color-primary-light-8: #dde0fc;
+  --el-color-primary-light-9: #eef0fe;
+  --el-color-primary-dark-2: #4a56c9;
+  --el-color-success: #10a172;
+  --el-color-warning: #d9930d;
+  --el-color-danger: #e5486b;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #edf0f9;
+  --el-bg-color-overlay: #ffffff;
+  --el-text-color-primary: #1d2540;
+  --el-text-color-regular: #4c5675;
+  --el-text-color-secondary: #7d88a8;
+  --el-text-color-placeholder: #9aa3c0;
+  --el-border-color: rgba(24, 34, 76, 0.16);
+  --el-border-color-light: rgba(24, 34, 76, 0.12);
+  --el-border-color-lighter: rgba(24, 34, 76, 0.08);
+  --el-fill-color: rgba(24, 34, 76, 0.06);
+  --el-fill-color-light: rgba(24, 34, 76, 0.045);
+  --el-fill-color-lighter: rgba(24, 34, 76, 0.03);
+  --el-mask-color: rgba(237, 240, 249, 0.7);
+  --el-box-shadow: 0 12px 32px rgba(40, 55, 120, 0.14);
+  --el-box-shadow-light: 0 6px 20px rgba(40, 55, 120, 0.1);
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(24, 34, 76, 0.045);
+  --el-table-row-hover-bg-color: rgba(90, 104, 230, 0.07);
+}
+
+html.light body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 10% -10%, rgba(109, 124, 255, 0.16), transparent 60%),
+    radial-gradient(820px 440px at 100% 0%, rgba(34, 211, 238, 0.12), transparent 55%),
+    radial-gradient(760px 520px at 50% 120%, rgba(167, 139, 250, 0.1), transparent 62%);
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(24, 34, 76, 0.2);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 34, 76, 0.32);
+}
+
+html.light .panel {
+  background: var(--panel);
+  border-color: var(--border);
+}
+html.light .panel-hover:hover {
+  box-shadow: 0 20px 44px rgba(40, 55, 120, 0.16);
+}
+
+html.light .pill {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+html.light .code-block {
+  background: rgba(237, 240, 249, 0.85);
+  color: #38416b;
+}
+
+html.light .el-textarea__inner,
+html.light .el-input__wrapper {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+}
+html.light .el-textarea__inner {
+  color: var(--text);
+}
+
+/* ===== 以下覆盖各视图 scoped 样式里的深色硬编码（全局选择器优先级更高） ===== */
+
+/* 布局：侧边栏 / 导航 */
+html.light .sidebar {
+  background: rgba(255, 255, 255, 0.78);
+}
+html.light .nav-item:hover {
+  background: rgba(24, 34, 76, 0.05);
+}
+html.light .nav-item.active {
+  color: #333f7d;
+  background: linear-gradient(120deg, rgba(109, 124, 255, 0.2), rgba(34, 211, 238, 0.1));
+  border-color: rgba(90, 104, 230, 0.4);
+  box-shadow: inset 0 0 20px rgba(109, 124, 255, 0.08);
+}
+html.light .user-card:hover {
+  background: rgba(24, 34, 76, 0.05);
+}
+
+/* 登录 / 注册页 */
+html.light .auth-visual {
+  color: var(--text);
+  background: linear-gradient(155deg, #e3e9ff 0%, #eef2fd 52%, #ece7fd 100%);
+}
+html.light .auth-visual .brand {
+  color: #4a56c9;
+}
+html.light .auth-visual .slogan {
+  background: linear-gradient(120deg, #232c52 10%, #4a56c9 60%, #7c63d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html.light .auth-visual .features {
+  color: rgba(60, 72, 112, 0.85);
+}
+html.light .auth-visual .illus-stage {
+  box-shadow: 0 22px 44px rgba(40, 55, 120, 0.18), 0 0 0 6px rgba(109, 124, 255, 0.1);
+}
+html.light .auth-visual .credit {
+  color: rgba(40, 52, 100, 0.45);
+}
+html.light .auth-panel {
+  background: rgba(255, 255, 255, 0.5);
+}
+html.light .switch-box {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* 首页 */
+html.light .next-card {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+/* 学习中心 */
+html.light .stage-card.active {
+  box-shadow: 0 0 0 1px var(--stage-color), 0 16px 36px rgba(40, 55, 120, 0.16);
+}
+html.light .stage-bar {
+  background: rgba(24, 34, 76, 0.08);
+}
+html.light .lesson-row:hover {
+  background: rgba(24, 34, 76, 0.04);
+}
+html.light .idx {
+  background: rgba(24, 34, 76, 0.045);
+}
+
+/* 模板库 */
+html.light .cat:hover {
+  background: rgba(24, 34, 76, 0.05);
+}
+html.light .cat.active {
+  color: #333f7d;
+}
+html.light .tips {
+  color: #b06909;
+}
+
+/* 我的学习 */
+html.light .sp-bar {
+  background: rgba(24, 34, 76, 0.08);
+}
+html.light .chip {
+  background: rgba(255, 255, 255, 0.6);
+}
+html.light .my-tpl {
+  background: rgba(255, 255, 255, 0.62);
+}
+html.light .dim-item {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+/* 优化器 */
+html.light .ring-bg {
+  stroke: rgba(24, 34, 76, 0.1);
+}
+html.light .ex-btn {
+  color: #5a68e6;
+}
+html.light .advice {
+  background: rgba(255, 255, 255, 0.62);
+}
+html.light .advice-title {
+  color: #b06909;
+}
+
+/* 课程详情 Markdown（全局文件不能用 :deep，直接写后代选择器） */
+html.light .md-body strong {
+  color: #2c3a6e;
+}
+html.light .md-body code {
+  background: rgba(90, 104, 230, 0.12);
+  color: #3d4ed0;
+}
+html.light .md-body pre {
+  background: rgba(237, 240, 249, 0.9);
+}
+html.light .md-body pre code {
+  color: #38416b;
+}
+html.light .md-body th {
+  background: rgba(24, 34, 76, 0.05);
+}
+html.light .case-card.exercise .case-head {
+  color: #4a6cd0;
+}
+
+/* 设置页 */
+html.light .provider {
+  background: rgba(255, 255, 255, 0.55);
+}
+html.light .provider-list .pill:hover {
+  color: #333f7d;
+}
