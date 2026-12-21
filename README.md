@@ -1,5 +1,7 @@
 # 提示词学习平台 PromptLab（提示词学习平台-prompt-web）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 **简介**：面向计算机学生的提示词学习平台 —— 四阶段课程体系（基础 / 进阶 / 高级 / 精通）+ 提示词多维度体检（本地规则引擎，离线可用）+ 结构化改写生成专业版提示词 + 可选的 AI 深度优化（接入自己的 OpenAI 兼容接口）+ 场景模板库。
 
 ## 访问地址
